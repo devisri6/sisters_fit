@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 248 246;
+  --card: 255 255 255;
+  --ink: 35 26 38;
+  --muted: 125 112 128;
+  --line: 240 230 232;
+  --soft: 250 241 240;
+  --brand: 232 87 122;
+  --brand-soft: 253 228 234;
+  --water: 58 142 240;
+  --water-soft: 222 236 253;
+  --move: 124 108 240;
+  --move-soft: 233 230 253;
+  --leaf: 43 179 163;
+  --leaf-soft: 216 244 239;
+  --sun: 240 162 58;
+  --sun-soft: 253 238 216;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 23 18 26;
+    --card: 35 28 39;
+    --ink: 245 238 245;
+    --muted: 164 150 167;
+    --line: 55 45 60;
+    --soft: 44 36 49;
+    --brand: 245 110 143;
+    --brand-soft: 74 36 50;
+    --water: 96 165 250;
+    --water-soft: 30 48 77;
+    --move: 150 137 250;
+    --move-soft: 48 42 84;
+    --leaf: 64 201 184;
+    --leaf-soft: 24 61 58;
+    --sun: 248 180 84;
+    --sun-soft: 70 50 26;
+    color-scheme: dark;
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl bg-card p-4 shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white;
+  }
+  .btn-ghost {
+    @apply btn bg-soft text-ink;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-line bg-card px-3.5 py-3 text-base text-ink outline-none transition placeholder:text-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+  .chip {
+    @apply rounded-full px-3.5 py-2 text-sm font-semibold transition;
+  }
+  .pt-safe {
+    padding-top: max(env(safe-area-inset-top), 0.75rem);
+  }
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+  }
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
